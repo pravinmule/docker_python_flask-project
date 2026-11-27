@@ -1,9 +1,13 @@
-FROM python:3.6
-MAINTAINER veera "veera.narni232@gmail.com"
-COPY . /app
+FROM ubuntu:24.04
+
 WORKDIR /app
-RUN pip install -r requirements.txt
-EXPOSE 5000
-#ENTRYPOINT ["python"]
-#CMD ["app.py"]
-CMD ["python", "app.py"]
+
+RUN apt-get update -y && \
+    apt-get install -y python3 python3-pip
+
+COPY . /app
+
+RUN python3 -m pip install --no-cache-dir --break-system-packages -r requirements.txt
+
+CMD ["python3", "app.py"]
+
